@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.3 on win32)" generated="2026-04-25T21:48:24.994800" rpa="false" schemaversion="5">
+<suite id="s1" name="CheckoutTest" source="C:\Data\autest\auto_movil\Tests\CheckoutTest.robot">
+<test id="s1-t1" name="Compra Exitosa de Mochila Sauce Labs" line="14">
+<kw name="Abrir Aplicacion" owner="Common" type="SETUP">
+<if>
+<branch type="IF" condition="'${PLATFORM}' == 'Android'">
+<kw name="Open Application" owner="AppiumLibrary">
+<arg>${REMOTE_URL}</arg>
+<arg>platformName=Android</arg>
+<arg>automationName=${ANDROID_AUTOMATION}</arg>
+<arg>deviceName=${ANDROID_DEVICE}</arg>
+<arg>udid=${ANDROID_DEVICE}</arg>
+<arg>app=${ANDROID_APP}</arg>
+<arg>appPackage=${APP_PACKAGE}</arg>
+<arg>appActivity=${APP_ACTIVITY}</arg>
+<arg>noReset=false</arg>
+<doc>Opens a new application to the given Appium server.
+Capabilities of appium server, Android and iOS,
+Please check https://appium.io/docs/en/2.19/guides/caps/
+| *Option*            | *Man.* | *Description*     |
+| remote_url          | Yes    | Appium server url |
+| alias               | No     | alias             |</doc>
+<status status="PASS" start="2026-04-25T21:48:25.117419" elapsed="5.005882"/>
+</kw>
+<status status="PASS" start="2026-04-25T21:48:25.117089" elapsed="5.006307"/>
+</branch>
+<branch type="ELSE IF" condition="'${PLATFORM}' == 'iOS'">
+<kw name="Open Application" owner="AppiumLibrary">
+<arg>${REMOTE_URL}</arg>
+<arg>platformName=iOS</arg>
+<arg>automationName=${IOS_AUTOMATION}</arg>
+<arg>deviceName=${IOS_DEVICE}</arg>
+<arg>app=${IOS_APP}</arg>
+<arg>noReset=false</arg>
+<doc>Opens a new application to the given Appium server.
+Capabilities of appium server, Android and iOS,
+Please check https://appium.io/docs/en/2.19/guides/caps/
+| *Option*            | *Man.* | *Description*     |
+| remote_url          | Yes    | Appium server url |
+| alias               | No     | alias             |</doc>
+<status status="NOT RUN" start="2026-04-25T21:48:30.123560" elapsed="0.000017"/>
+</kw>
+<status status="NOT RUN" start="2026-04-25T21:48:30.123430" elapsed="0.000185"/>
+</branch>
+<status status="PASS" start="2026-04-25T21:48:25.117068" elapsed="5.006565"/>
+</if>
+<doc>Configura la apertura dinámica según la plataforma seleccionada</doc>
+<status status="PASS" start="2026-04-25T21:48:25.116913" elapsed="5.006773"/>
+</kw>
+<kw name="Given Ir A La Pantalla De Login" owner="LoginPage">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<arg>${MENU_BUTTON}</arg>
+<arg>timeout=3s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-25T21:48:30.124393" elapsed="4.125608"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-04-25T21:48:34.251362" level="INFO">Clicking element 'accessibility_id=open menu'.</msg>
+<arg>${MENU_BUTTON}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:48:34.250159" elapsed="14.203908"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-04-25T21:48:52.680637" level="INFO">xpath criteria: //android.view.ViewGroup[@content-desc="menu item log in"]</msg>
+<arg>${LOGIN_MENU_ITEM}</arg>
+<arg>timeout=3s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-25T21:48:48.454229" elapsed="4.226476"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-04-25T21:48:52.681913" level="INFO">Clicking element 'xpath=//android.view.ViewGroup[@content-desc="menu item log in"]'.</msg>
+<msg time="2026-04-25T21:49:07.288101" level="INFO">xpath criteria: //android.view.ViewGroup[@content-desc="menu item log in"]</msg>
+<arg>${LOGIN_MENU_ITEM}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:48:52.680849" elapsed="14.607318"/>
+</kw>
+<doc>Navega desde el Home hacia el formulario de Login</doc>
+<status status="PASS" start="2026-04-25T21:48:30.124167" elapsed="37.164067"/>
+</kw>
+<kw name="And Ingresar Credenciales" owner="LoginPage">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<arg>${USER_INPUT}</arg>
+<arg>timeout=3s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-25T21:49:07.288858" elapsed="4.143854"/>
+</kw>
+<kw name="Clear Text" owner="AppiumLibrary">
+<msg time="2026-04-25T21:49:11.433910" level="INFO">Clear text field 'accessibility_id=Username input field'</msg>
+<arg>${USER_INPUT}</arg>
+<doc>Clears the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:49:11.432882" elapsed="4.079472"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-04-25T21:49:15.513735" level="INFO">Typing text 'bob@example.com' into text field 'accessibility_id=Username input field'</msg>
+<arg>${USER_INPUT}</arg>
+<arg>${usuario}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:49:15.512484" elapsed="4.152755"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<arg>${PASS_INPUT}</arg>
+<arg>timeout=3s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-25T21:49:19.665412" elapsed="4.108131"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-04-25T21:49:23.774729" level="INFO">Typing text '10203040' into text field 'accessibility_id=Password input field'</msg>
+<arg>${PASS_INPUT}</arg>
+<arg>${clave}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:49:23.773671" elapsed="4.082811"/>
+</kw>
+<doc>Realiza el proceso de login. Si no se pasan argumentos, usa los por defecto.</doc>
+<status status="PASS" start="2026-04-25T21:49:07.288613" elapsed="20.567969"/>
+</kw>
+<kw name="And Hacer Clic En Login" owner="LoginPage">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<arg>${LOGIN_BUTTON}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-25T21:49:27.857088" elapsed="4.126773"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-04-25T21:49:31.985085" level="INFO">Clicking element 'accessibility_id=Login button'.</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:49:31.984015" elapsed="14.119363"/>
+</kw>
+<doc>Presiona el botón de entrar</doc>
+<status status="PASS" start="2026-04-25T21:49:27.856885" elapsed="18.246588"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${\n}Login exitoso, navegando a productos...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-04-25T21:49:46.103761" elapsed="0.000380"/>
+</kw>
+<kw name="When Seleccionar Producto Mochila" owner="ProductsPage">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-04-25T21:49:50.261220" level="INFO">xpath criteria: //android.view.ViewGroup[@content-desc="store item"]</msg>
+<arg>${BACKPACK_ITEM}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-25T21:49:46.104580" elapsed="4.156732"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-04-25T21:49:50.262488" level="INFO">Clicking element 'xpath=//android.view.ViewGroup[@content-desc="store item"]'.</msg>
+<msg time="2026-04-25T21:50:04.439211" level="INFO">xpath criteria: //android.view.ViewGroup[@content-desc="store item"]</msg>
+<arg>${BACKPACK_ITEM}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:49:50.261428" elapsed="14.177886"/>
+</kw>
+<doc>Busca y selecciona la mochila Sauce Labs</doc>
+<status status="PASS" start="2026-04-25T21:49:46.104405" elapsed="18.334971"/>
+</kw>
+<kw name="And Anadir Al Carrito" owner="ProductsPage">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<arg>${ADD_TO_CART_BTN}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-25T21:50:04.439910" elapsed="4.089618"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-04-25T21:50:08.530757" level="INFO">Clicking element 'accessibility_id=Add To Cart button'.</msg>
+<arg>${ADD_TO_CART_BTN}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:50:08.529654" elapsed="14.125603"/>
+</kw>
+<doc>Presiona el botón de añadir al carrito dentro del detalle del producto</doc>
+<status status="PASS" start="2026-04-25T21:50:04.439712" elapsed="18.215634"/>
+</kw>
+<kw name="And Ir Al Carrito" owner="ProductsPage">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<arg>${CART_BADGE}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-25T21:50:22.655914" elapsed="4.119254"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-04-25T21:50:26.776357" level="INFO">Clicking element 'xpath=//android.view.ViewGroup[@content-desc="cart badge"]'.</msg>
+<msg time="2026-04-25T21:50:40.971527" level="INFO">xpath criteria: //android.view.ViewGroup[@content-desc="cart badge"]</msg>
+<arg>${CART_ICON}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:50:26.775316" elapsed="14.196284"/>
+</kw>
+<doc>Verifica que el producto se añadió y navega al carrito</doc>
+<status status="PASS" start="2026-04-25T21:50:22.655711" elapsed="18.315950"/>
+</kw>
+<kw name="And Iniciar Proceso Checkout" owner="CheckoutPage">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<arg>${PROCEED_CHECKOUT_BTN}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-25T21:50:40.972142" elapsed="4.089351"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-04-25T21:50:45.062647" level="INFO">Clicking element 'accessibility_id=Proceed To Checkout button'.</msg>
+<arg>${PROCEED_CHECKOUT_BTN}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:50:45.061626" elapsed="14.128162"/>
+</kw>
+<status status="PASS" start="2026-04-25T21:50:40.971944" elapsed="18.217921"/>
+</kw>
+<kw name="And Completar Informacion Envio" owner="CheckoutPage">
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-04-25T21:50:59.191634" level="INFO">Typing text 'John Doe' into text field 'accessibility_id=Full Name* input field'</msg>
+<arg>${FULL_NAME_INPUT}</arg>
+<arg>${nombre}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:50:59.190483" elapsed="4.613593"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-04-25T21:51:03.805454" level="INFO">Typing text '123 Main St' into text field 'accessibility_id=Address Line 1* input field'</msg>
+<arg>${ADDRESS_LINE_1_INPUT}</arg>
+<arg>${direccion}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:51:03.804244" elapsed="4.629904"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-04-25T21:51:08.435342" level="INFO">Typing text 'Anytown' into text field 'accessibility_id=City* input field'</msg>
+<arg>${CITY_INPUT}</arg>
+<arg>${ciudad}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:51:08.434279" elapsed="4.132676"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-04-25T21:51:12.568201" level="INFO">Typing text '12345' into text field 'accessibility_id=Zip Code* input field'</msg>
+<arg>${ZIP_CODE_INPUT}</arg>
+<arg>${zip}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:51:12.567090" elapsed="4.645202"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-04-25T21:51:17.213708" level="INFO">Typing text 'USA' into text field 'accessibility_id=Country* input field'</msg>
+<arg>${COUNTRY_INPUT}</arg>
+<arg>${pais}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:51:17.212475" elapsed="4.617014"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-04-25T21:51:21.830686" level="INFO">Clicking element 'accessibility_id=To Payment button'.</msg>
+<arg>${PAYMENT_BTN}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:51:21.829637" elapsed="14.123630"/>
+</kw>
+<arg>John Doe</arg>
+<arg>123 Main St</arg>
+<arg>Anytown</arg>
+<arg>12345</arg>
+<arg>USA</arg>
+<status status="PASS" start="2026-04-25T21:50:59.190242" elapsed="36.763105"/>
+</kw>
+<kw name="And Completar Metodo Pago" owner="CheckoutPage">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-04-25T21:51:40.062930" level="INFO">xpath criteria: //android.widget.EditText[@content-desc="Full Name* input field"]</msg>
+<arg>${FULL_NAME_CAR_INPUT}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-25T21:51:35.953900" elapsed="4.109094"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-04-25T21:51:40.064164" level="INFO">Typing text 'Pedro Perez' into text field 'xpath=//android.widget.EditText[@content-desc="Full Name* input field"]'</msg>
+<msg time="2026-04-25T21:51:44.696731" level="INFO">xpath criteria: //android.widget.EditText[@content-desc="Full Name* input field"]</msg>
+<arg>${FULL_NAME_CAR_INPUT}</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:51:40.063114" elapsed="4.633710"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<arg>${CARD_NUMBER_INPUT}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-25T21:51:44.696958" elapsed="4.104767"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-04-25T21:51:48.803145" level="INFO">Typing text '4111111111111111' into text field 'accessibility_id=Card Number* input field'</msg>
+<arg>${CARD_NUMBER_INPUT}</arg>
+<arg>${tarjeta}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:51:48.801853" elapsed="4.130368"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-04-25T21:51:52.933549" level="INFO">Typing text '12/27' into text field 'accessibility_id=Expiration Date* input field'</msg>
+<arg>${EXPIRY_DATE_INPUT}</arg>
+<arg>${fecha}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:51:52.932443" elapsed="4.829363"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-04-25T21:51:57.764063" level="INFO">Typing text '123' into text field 'accessibility_id=Security Code* input field'</msg>
+<arg>${CVV_INPUT}</arg>
+<arg>${cvv}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:51:57.762360" elapsed="4.866862"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${\n}Completar Metodo Pago...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-04-25T21:52:02.629359" elapsed="0.000558"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-04-25T21:52:02.631065" level="INFO">Clicking element 'xpath=//android.view.ViewGroup[@content-desc="Review Order button"]'.</msg>
+<msg time="2026-04-25T21:52:16.804373" level="INFO">xpath criteria: //android.view.ViewGroup[@content-desc="Review Order button"]</msg>
+<arg>${REVIEW_ORDER_BTN}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:52:02.630032" elapsed="14.174418"/>
+</kw>
+<arg>Pedro Perez</arg>
+<arg>4111111111111111</arg>
+<arg>12/27</arg>
+<arg>123</arg>
+<status status="PASS" start="2026-04-25T21:51:35.953660" elapsed="40.850849"/>
+</kw>
+<kw name="And Finalizar Compra" owner="CheckoutPage">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-04-25T21:52:20.929346" level="INFO">xpath criteria: //android.view.ViewGroup[@content-desc="Place Order button"]</msg>
+<arg>${PLACE_ORDER_BTN}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-25T21:52:16.805039" elapsed="4.124371"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-04-25T21:52:20.930617" level="INFO">Clicking element 'xpath=//android.view.ViewGroup[@content-desc="Place Order button"]'.</msg>
+<msg time="2026-04-25T21:52:35.075037" level="INFO">xpath criteria: //android.view.ViewGroup[@content-desc="Place Order button"]</msg>
+<arg>${PLACE_ORDER_BTN}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-25T21:52:20.929581" elapsed="14.145560"/>
+</kw>
+<status status="PASS" start="2026-04-25T21:52:16.804823" elapsed="18.270382"/>
+</kw>
+<kw name="Then Validar Compra Exitosa" owner="CheckoutPage">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-04-25T21:52:39.186952" level="INFO">xpath criteria: //android.widget.TextView[@text="Checkout Complete"]</msg>
+<arg>${SUCCESS_MESSAGE}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-25T21:52:35.075637" elapsed="4.111387"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-04-25T21:52:43.289290" level="INFO">xpath criteria: //android.view.ViewGroup[@content-desc="Continue Shopping button"]</msg>
+<arg>${CONTINUE_SHOPPING_BTN}</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-25T21:52:39.187137" elapsed="4.102214"/>
+</kw>
+<status status="PASS" start="2026-04-25T21:52:35.075452" elapsed="8.213955"/>
+</kw>
+<kw name="Cerrar Aplicacion" owner="Common" type="TEARDOWN">
+<kw name="Close Application" owner="AppiumLibrary">
+<doc>Closes the current application and the webdriver session.</doc>
+<status status="PASS" start="2026-04-25T21:52:43.289887" elapsed="2.617303"/>
+</kw>
+<doc>Cierra la aplicación y la sesión del driver</doc>
+<status status="PASS" start="2026-04-25T21:52:43.289707" elapsed="2.617583"/>
+</kw>
+<doc>GERKINGN</doc>
+<tag>REGRESSION</tag>
+<tag>SMOKE</tag>
+<status status="PASS" start="2026-04-25T21:48:25.116340" elapsed="260.791165"/>
+</test>
+<doc>Reto Técnico: Automatización de flujo de compra en Swag Labs Mobile App.
+Aplica patrón POM, Gherkin y arquitectura multiplataforma.</doc>
+<status status="PASS" start="2026-04-25T21:48:24.995833" elapsed="260.912292"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">REGRESSION</stat>
+<stat pass="1" fail="0" skip="0">SMOKE</stat>
+</tag>
+<suite>
+<stat name="CheckoutTest" id="s1" pass="1" fail="0" skip="0">CheckoutTest</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

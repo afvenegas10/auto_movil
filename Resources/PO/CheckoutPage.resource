@@ -59,5 +59,4 @@ Finalizar Compra
 
 Validar Compra Exitosa
     Wait Until Element Is Visible    ${SUCCESS_MESSAGE}    timeout=5s
-    Element Should Be Visible        ${CONTINUE_SHOPPING_BTN}
-    Capture Screen
+    Wait Until Element Is Visible        ${CONTINUE_SHOPPING_BTN}
