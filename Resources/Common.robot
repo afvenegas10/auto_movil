@@ -43,3 +43,6 @@ Abrir Aplicacion
 Cerrar Aplicacion
     [Documentation]    Cierra la aplicación y la sesión del driver
     Close Application
+
+#robot -v PLATFORM:Android --console quiet -d Results Tests/CheckoutTest.robot
+#appium --log-level error    --log-no-colors    

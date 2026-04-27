@@ -14,15 +14,18 @@ Test Teardown     Cerrar Aplicacion
 Compra Exitosa de Mochila Sauce Labs
     [Documentation]     GERKINGN
     [Tags]    SMOKE    REGRESSION
+    Log to Console    ${\n}Iniciando prueba en : ${PLATFORM}
     Given Ir A La Pantalla De Login
     And Ingresar Credenciales
     And Hacer Clic En Login
     Log to Console    ${\n}Login exitoso, navegando a productos...
-    When Seleccionar Producto Mochila
+    When Ordenar Productos Descendente  
+    And Seleccionar Producto Mochila
     And Anadir Al Carrito
     And Ir Al Carrito
     And Iniciar Proceso Checkout
     And Completar Informacion Envio    John Doe    123 Main St    Anytown    12345    USA
     And Completar Metodo Pago    Pedro Perez    4111111111111111    12/27    123
     And Finalizar Compra
+    Log to Console    ${\n}Proceso de pago completado...
     Then Validar Compra Exitosa
